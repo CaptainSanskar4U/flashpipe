@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flashpipe"
+version = "3.0.0"
+description = "Congestion-aware, tail-hedged async download engine with decoupled I/O and live telemetry."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.10.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+flashpipe = "flashpipe.cli:main"

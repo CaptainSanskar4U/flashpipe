@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.flashmeta.json
+*.tmp
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+test_*.bin
