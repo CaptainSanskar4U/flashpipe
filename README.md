@@ -1,5 +1,6 @@
 # ⚡ FlashPipe
 
+[![CI](https://github.com/CaptainSanskar4U/flashpipe/actions/workflows/ci.yml/badge.svg)](https://github.com/CaptainSanskar4U/flashpipe/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -84,6 +85,14 @@ flashpipe "https://example.com/large-file.iso" --sha256 <EXPECTED_HEX> --report 
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+---
+
+## Contributing
+
+1. Fork or branch from `main`.
+2. Install in editable mode with dev tools: `pip install -e ".[dev]"`.
+3. Run the test suite before opening a PR: `python -m unittest discover -s tests -v`.
 
 ---
 
