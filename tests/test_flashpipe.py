@@ -25,6 +25,13 @@ class TestTuner(unittest.TestCase):
         self.assertEqual(new_w, 12)
         self.assertIn("Congestion", reason)
 
+    def test_clamps_at_min_workers_on_repeated_errors(self) -> None:
+        tuner = CongestionAwareTuner(initial_workers=6, min_workers=4, max_workers=24)
+        new_w, _ = tuner.update(window_bps=500_000, errors=5)
+        self.assertEqual(new_w, 4)
+        new_w2, _ = tuner.update(window_bps=500_000, errors=5)
+        self.assertEqual(new_w2, 4)
+
     def test_scales_up_on_gain_and_locks_on_plateau(self) -> None:
         tuner = CongestionAwareTuner(initial_workers=8, min_workers=4, max_workers=24)
         w1, _ = tuner.update(window_bps=1_000_000, errors=0)
@@ -114,6 +121,28 @@ class TestAdaptiveEngineIntegration(unittest.TestCase):
             await runner.cleanup()
 
         asyncio.run(run_test())
+
+
+class TestVerifySha256(unittest.TestCase):
+    def test_mismatch_returns_false(self) -> None:
+        with tempfile.NamedTemporaryFile(delete=False) as tmp:
+            tmp.write(b"flashpipe-test-payload")
+            tmp_path = tmp.name
+        try:
+            self.assertFalse(verify_sha256(tmp_path, "0" * 64))
+        finally:
+            os.remove(tmp_path)
+
+    def test_case_insensitive_hex(self) -> None:
+        data = b"flashpipe-test-payload"
+        expected_upper = hashlib.sha256(data).hexdigest().upper()
+        with tempfile.NamedTemporaryFile(delete=False) as tmp:
+            tmp.write(data)
+            tmp_path = tmp.name
+        try:
+            self.assertTrue(verify_sha256(tmp_path, expected_upper))
+        finally:
+            os.remove(tmp_path)
 
 
 if __name__ == "__main__":
